@@ -2,7 +2,7 @@
   "decision_tree": {
     "step_1_color": {
       "question": "What is the bird's PRIMARY COLOR from aerial view?",
-      "help_text": "Look at the dominant body color. This is visible even from high altitude.",
+      "help_text": "Look at the dominant body color. This is the most reliable feature from high altitude.",
       "options": [
         {
           "label": "WHITE/PALE",
@@ -24,7 +24,7 @@
         },
         {
           "label": "BROWN/REDDISH",
-          "description": "Brown, reddish-brown, or mixed dark colors (Reddish Egret, Ibis)",
+          "description": "Brown, reddish-brown, or mixed dark colors (Reddish Egret, Ibis, Gulls)",
           "icon": "🟤",
           "species_codes": ["REEG", "REEG DM", "WHIB", "WFIB", "DAIB", "UNIB", "HERG", "AMOY", "BNST", "RUTU", "ULGU", "UNGU", "UNGT", "UNSB"]
         },
@@ -36,129 +36,105 @@
         }
       ]
     },
-    "step_2_bill": {
+    "step_2_neck": {
       "WHITE": {
-        "question": "What is the BILL SHAPE and LENGTH?",
-        "help_text": "Look at the bill carefully - shape is diagnostic even from aerial view.",
+        "question": "What is the NECK LENGTH and BODY SIZE?",
+        "help_text": "Neck length is highly visible from aerial view - much more reliable than bill details!",
         "options": [
           {
-            "label": "MASSIVE POUCHED",
-            "description": "Huge bill with visible pouch (Pelicans)",
-            "icon": "🦩",
-            "species_codes": ["AWPE"]
-          },
-          {
-            "label": "LONG STRAIGHT",
-            "description": "Long, straight, needle-like bill (Egrets, Herons, Stork)",
-            "icon": "📍",
+            "label": "VERY LONG NECK",
+            "description": "Long elegant neck visible (Egrets, Herons, Stork)",
+            "icon": "🦢",
             "species_codes": ["GREG", "SNEG", "CAEG", "REEG WM", "WHEG", "UNEG", "WOST"]
           },
           {
-            "label": "MEDIUM POINTED",
-            "description": "Medium length, pointed bill (Terns)",
-            "icon": "▶️",
-            "species_codes": ["ROYT", "SATE", "CATE", "COTE", "FOTE", "LETE", "GBTE", "ROST", "CARO", "FOCO", "ROSA", "USTE", "ULTE", "UNTE"]
+            "label": "SHORT NECK",
+            "description": "Compact body with short neck (Terns, Avocet)",
+            "icon": "🐦",
+            "species_codes": ["ROYT", "SATE", "CATE", "COTE", "FOTE", "LETE", "GBTE", "ROST", "AMAV", "CARO", "FOCO", "ROSA", "USTE", "ULTE", "UNTE"]
           },
           {
-            "label": "UPTURNED",
-            "description": "Upturned bill (Avocet)",
-            "icon": "⤴️",
-            "species_codes": ["AMAV"]
+            "label": "HUGE BODY",
+            "description": "Massive body size, much larger than other birds (Pelican)",
+            "icon": "🦤",
+            "species_codes": ["AWPE"]
           }
         ]
       },
       "DARK": {
-        "question": "What is the BILL SHAPE and LENGTH?",
-        "help_text": "Bill shape helps separate cormorants from pelicans and skimmers.",
+        "question": "What is the NECK LENGTH and BODY SHAPE?",
+        "help_text": "Neck is the key diagnostic feature - much easier to see than bill from above!",
         "options": [
           {
-            "label": "MASSIVE POUCHED",
-            "description": "Huge bill with pouch (Brown Pelican)",
-            "icon": "🦩",
-            "species_codes": ["BRPE"]
-          },
-          {
-            "label": "HOOKED",
-            "description": "Medium length with hooked tip (Cormorants, Anhingas)",
-            "icon": "🪝",
+            "label": "VERY LONG NECK",
+            "description": "Long snake-like or S-curved neck (Cormorants, Anhinga)",
+            "icon": "🐍",
             "species_codes": ["DCCO", "NECO", "ANHI", "UNCO"]
           },
           {
-            "label": "HUGE RED",
-            "description": "Massive red bill with longer lower mandible (Black Skimmer)",
-            "icon": "🔴",
-            "species_codes": ["BLSK"]
+            "label": "SHORT NECK",
+            "description": "Compact body, short neck (Terns, Skimmers, Gulls, Noddies)",
+            "icon": "🐦",
+            "species_codes": ["BLTE", "SOTE", "BRNO", "LAGU", "SONO", "BLSK"]
           },
           {
-            "label": "MEDIUM POINTED",
-            "description": "Medium length, pointed (Terns, Gulls, Noddies)",
-            "icon": "▶️",
-            "species_codes": ["BLTE", "SOTE", "BRNO", "LAGU", "SONO"]
+            "label": "HUGE BODY",
+            "description": "Massive pelican body size",
+            "icon": "🦤",
+            "species_codes": ["BRPE"]
           },
           {
             "label": "VERY LONG WINGS",
-            "description": "Extremely long wings, forked tail (Frigatebird)",
+            "description": "Extremely long pointed wings, forked tail (Frigatebird)",
             "icon": "🦅",
             "species_codes": ["MAFR"]
           }
         ]
       },
-      "BLUE": {
-        "question": "What is the BILL SHAPE and LENGTH?",
-        "help_text": "Bill length helps separate large herons from smaller ones.",
+      "BLUE-GRAY": {
+        "question": "What is the NECK LENGTH?",
+        "help_text": "Blue-gray herons separate cleanly by neck length from aerial view.",
         "options": [
           {
-            "label": "VERY LONG",
-            "description": "Very long, straight bill (Great Blue Heron)",
-            "icon": "📏",
+            "label": "VERY LONG NECK",
+            "description": "Extra-long neck, largest heron (Great Blue Heron)",
+            "icon": "🦢",
             "species_codes": ["GBHE"]
           },
           {
-            "label": "MEDIUM TO LONG",
-            "description": "Medium-long straight bill (Smaller herons)",
-            "icon": "📍",
+            "label": "LONG NECK",
+            "description": "Long neck but smaller overall (Little Blue, Tricolored)",
+            "icon": "🐦",
             "species_codes": ["LTBH", "TRHE", "SDHE", "UNHG"]
           },
           {
-            "label": "SHORT HEAVY",
-            "description": "Short, heavy bill (Night-Herons)",
-            "icon": "🔨",
+            "label": "SHORT NECK",
+            "description": "Stocky with short thick neck (Night-Herons)",
+            "icon": "🦉",
             "species_codes": ["BCNH", "YCNH"]
           }
         ]
       },
       "BROWN": {
-        "question": "What is the BILL SHAPE and LENGTH?",
-        "help_text": "Curved bills indicate ibis/spoonbill. Straight bills indicate herons or shorebirds.",
+        "question": "What is the NECK LENGTH and BODY SHAPE?",
+        "help_text": "Brown birds separate well by neck length and body proportions.",
         "options": [
           {
-            "label": "LONG CURVED",
-            "description": "Long, downward-curved bill (Ibis)",
-            "icon": "🌙",
-            "species_codes": ["WHIB", "WFIB", "DAIB", "UNIB"]
-          },
-          {
-            "label": "LONG STRAIGHT",
-            "description": "Long, straight bill (Reddish Egret)",
-            "icon": "📍",
+            "label": "LONG NECK",
+            "description": "Long slender neck (Reddish Egret)",
+            "icon": "🦢",
             "species_codes": ["REEG", "REEG DM"]
           },
           {
-            "label": "HUGE ORANGE",
-            "description": "Massive bright orange bill (American Oystercatcher)",
-            "icon": "🟠",
-            "species_codes": ["AMOY"]
+            "label": "MEDIUM NECK",
+            "description": "Medium neck, wading bird shape (Ibis, Oystercatcher, Stilt)",
+            "icon": "🦆",
+            "species_codes": ["WHIB", "WFIB", "DAIB", "UNIB", "AMOY", "BNST"]
           },
           {
-            "label": "VERY THIN",
-            "description": "Very thin, needle-like bill (Black-necked Stilt)",
-            "icon": "📌",
-            "species_codes": ["BNST"]
-          },
-          {
-            "label": "MEDIUM",
-            "description": "Medium length bill (Gulls, Turnstones)",
-            "icon": "▶️",
+            "label": "SHORT NECK",
+            "description": "Short neck, compact body (Gulls, Shorebirds)",
+            "icon": "🐦",
             "species_codes": ["HERG", "RUTU", "ULGU", "UNGU", "UNGT", "UNSB"]
           }
         ]
@@ -169,7 +145,7 @@
         "options": [
           {
             "label": "YES - BRIGHT PINK",
-            "description": "Bright pink with spatulate (spoon-shaped) bill - UNMISTAKABLE!",
+            "description": "Bright pink with medium neck - UNMISTAKABLE!",
             "icon": "🦩",
             "species_codes": ["ROSP"]
           }
@@ -177,536 +153,445 @@
       }
     },
     "step_3_features": {
-      "WHITE_MASSIVE": {
-        "question": "CONFIRMATION - American White Pelican?",
-        "help_text": "Huge white bird with massive pouched bill.",
-        "species": [
-          {
-            "code": "AWPE",
-            "name": "American White Pelican",
-            "key_features": ["Pure white", "Enormous size", "Orange bill", "Black wing tips", "Inland/freshwater"],
-            "size": "127-178cm",
-            "bill": "Very large, pouched, orange",
-            "confidence_tips": "Huge size and pure white body with massive bill is diagnostic"
-          }
-        ]
-      },
-      "WHITE_LONG": {
-        "question": "KEY FEATURES for white birds with long straight bills:",
-        "help_text": "Egrets and storks - look at size and bill color if visible.",
+      "WHITE_VERY_LONG_NECK": {
+        "question": "Additional features for white long-necked birds:",
+        "help_text": "Look at relative size, leg color, and behavior if visible.",
         "species": [
           {
             "code": "GREG",
             "name": "Great Egret",
-            "key_features": ["Largest white egret", "Yellow bill", "Black legs", "S-curved neck"],
+            "key_features": ["Largest white egret", "S-curved neck", "Black legs", "Solitary or small groups"],
             "size": "94-104cm",
-            "bill": "Long, straight, yellow",
-            "confidence_tips": "Largest egret - noticeably bigger than SNEG"
+            "neck": "Very long, S-curved",
+            "confidence_tips": "Largest egret - noticeably bigger than SNEG, yellow bill if visible"
           },
           {
             "code": "SNEG",
             "name": "Snowy Egret",
-            "key_features": ["Medium-small", "Black bill", "Black legs with yellow feet", "Active hunter"],
+            "key_features": ["Medium-small egret", "Active hunting", "Yellow feet", "Gregarious"],
             "size": "56-66cm",
-            "bill": "Long, straight, black",
+            "neck": "Long, slender",
             "confidence_tips": "Smaller than GREG, very active hunting behavior"
           },
           {
             "code": "CAEG",
             "name": "Cattle Egret",
-            "key_features": ["Stocky build", "Short neck", "Yellow/orange bill", "Often in fields"],
+            "key_features": ["Stocky build", "Shorter neck than other egrets", "Often in fields"],
             "size": "46-56cm",
-            "bill": "Short, thick, yellow-orange",
-            "confidence_tips": "Stockiest egret with short neck"
-          },
-          {
-            "code": "REEG WM",
-            "name": "Reddish Egret White Morph",
-            "key_features": ["Rare white morph", "Active hunting", "Shaggy neck", "Pink bill with black tip"],
-            "size": "68-82cm",
-            "bill": "Long, straight, pink with black tip",
-            "confidence_tips": "RARE! Active hunting style, shaggy appearance"
+            "neck": "Medium-long, stocky",
+            "confidence_tips": "Stockiest egret, shortest neck of the white egrets"
           },
           {
             "code": "WOST",
             "name": "Wood Stork",
-            "key_features": ["White body", "Black flight feathers", "Bare dark head", "Long legs"],
+            "key_features": ["White body", "Black flight feathers visible", "Bare dark head", "Very long legs"],
             "size": "83-115cm",
-            "bill": "Long, thick, decurved",
-            "confidence_tips": "Black flight feathers visible from above, bare head"
+            "neck": "Long, extended in flight",
+            "confidence_tips": "Black wing tips highly visible from above, larger than egrets"
           },
           {
             "code": "WHEG",
-            "name": "Great/Snowy Egret (uncertain)",
-            "key_features": ["Use when GREG vs SNEG uncertain"],
-            "size": "56-104cm",
-            "bill": "Long, straight",
+            "name": "White Egret (uncertain species)",
+            "key_features": ["Use when GREG vs SNEG vs CAEG uncertain"],
+            "size": "46-104cm",
+            "neck": "Long",
             "confidence_tips": "Use when white egret species cannot be determined"
           }
         ]
       },
-      "WHITE_MEDIUM": {
-        "question": "KEY FEATURES for white terns:",
-        "help_text": "Tern ID is HARD from aerial photos. Use bill color and size if visible.",
+      "WHITE_SHORT_NECK": {
+        "question": "Additional features for white short-necked birds:",
+        "help_text": "Tern ID is challenging - use size and wing patterns. Avocet has distinctive posture.",
         "species": [
           {
             "code": "ROYT",
             "name": "Royal Tern",
-            "key_features": ["Large tern", "Orange bill", "Black cap", "Often in large colonies"],
+            "key_features": ["Large tern", "Black cap", "Often in large colonies", "Coastal"],
             "size": "45-50cm",
-            "bill": "Medium, pointed, orange",
-            "confidence_tips": "Largest tern, orange bill distinctive"
+            "neck": "Short, compact",
+            "confidence_tips": "Largest tern, orange bill if visible"
           },
           {
             "code": "SATE",
             "name": "Sandwich Tern",
-            "key_features": ["Medium tern", "Black bill with yellow tip", "Black cap"],
+            "key_features": ["Medium tern", "Black cap", "Slender build"],
             "size": "37-43cm",
-            "bill": "Medium, pointed, black with yellow tip",
-            "confidence_tips": "Yellow-tipped black bill (if visible)"
+            "neck": "Short",
+            "confidence_tips": "Medium-sized tern with slender profile"
           },
           {
             "code": "CATE",
             "name": "Caspian Tern",
-            "key_features": ["Largest tern", "Heavy red bill", "Black cap"],
+            "key_features": ["Largest tern", "Heavy build", "Black cap", "Red bill if visible"],
             "size": "48-56cm",
-            "bill": "Large, heavy, red",
-            "confidence_tips": "Largest tern with heavy red bill"
-          },
-          {
-            "code": "COTE",
-            "name": "Common Tern",
-            "key_features": ["Small tern", "Red-orange bill with black tip", "Forked tail"],
-            "size": "31-35cm",
-            "bill": "Medium, pointed, red with black tip",
-            "confidence_tips": "Small size, red bill with black tip"
-          },
-          {
-            "code": "FOTE",
-            "name": "Forster's Tern",
-            "key_features": ["Small tern", "Orange bill with dark tip", "Similar to COTE"],
-            "size": "33-36cm",
-            "bill": "Medium, pointed, orange with dark tip",
-            "confidence_tips": "Very similar to COTE, slightly paler"
+            "neck": "Short, thick",
+            "confidence_tips": "Heaviest tern, larger than ROYT"
           },
           {
             "code": "LETE",
             "name": "Least Tern",
-            "key_features": ["SMALLEST tern", "Yellow bill", "White forehead"],
+            "key_features": ["SMALLEST tern", "Tiny", "White forehead", "Quick flight"],
             "size": "22-24cm",
-            "bill": "Small, pointed, yellow",
-            "confidence_tips": "Tiny! Much smaller than other terns"
+            "neck": "Very short",
+            "confidence_tips": "Much smaller than all other terns - size is diagnostic"
           },
-          {
-            "code": "GBTE",
-            "name": "Gull-billed Tern",
-            "key_features": ["Thick black bill", "Stocky build", "Pale overall"],
-            "size": "33-38cm",
-            "bill": "Short, thick, black",
-            "confidence_tips": "Thick gull-like bill, stockier build"
-          },
-          {
-            "code": "ROST",
-            "name": "Roseate Tern",
-            "key_features": ["Slender", "Black bill", "Very long tail streamers"],
-            "size": "33-38cm",
-            "bill": "Medium, pointed, black",
-            "confidence_tips": "Long tail streamers, overall pale"
-          }
-        ]
-      },
-      "WHITE_UPTURNED": {
-        "question": "CONFIRMATION - American Avocet?",
-        "help_text": "Upturned bill is diagnostic.",
-        "species": [
           {
             "code": "AMAV",
             "name": "American Avocet",
-            "key_features": ["Black and white pattern", "Upturned bill", "Long blue-gray legs"],
+            "key_features": ["Black and white wing pattern", "Long blue-gray legs", "Elegant wading posture"],
             "size": "43-47cm",
-            "bill": "Medium, upturned",
-            "confidence_tips": "Upturned bill is absolutely diagnostic!"
+            "neck": "Medium, graceful",
+            "confidence_tips": "Distinctive black/white wing pattern, elegant wader"
+          },
+          {
+            "code": "UNTE",
+            "name": "Unidentified Tern",
+            "key_features": ["Use when tern species uncertain"],
+            "size": "22-56cm",
+            "neck": "Short",
+            "confidence_tips": "Terns are very difficult to ID from aerial views"
           }
         ]
       },
-      "DARK_MASSIVE": {
-        "question": "CONFIRMATION - Brown Pelican?",
-        "help_text": "Massive dark bird with huge pouched bill.",
+      "WHITE_HUGE_BODY": {
+        "question": "CONFIRMATION - American White Pelican?",
+        "help_text": "Huge white bird - much larger than all other species.",
         "species": [
           {
-            "code": "BRPE",
-            "name": "Brown Pelican",
-            "key_features": ["Stocky body", "Huge pouched bill", "Often diving", "Coastal"],
-            "size": "120-137cm",
-            "bill": "Very large, pouched",
-            "confidence_tips": "Distinctive pelican shape with pouched bill"
+            "code": "AWPE",
+            "name": "American White Pelican",
+            "key_features": ["Pure white", "ENORMOUS size", "Black wing tips", "Gregarious"],
+            "size": "127-178cm (wingspan 244-290cm)",
+            "neck": "Medium, thick",
+            "confidence_tips": "Massive size is diagnostic - far larger than any egret"
           }
         ]
       },
-      "DARK_HOOKED": {
-        "question": "KEY FEATURES for dark birds with hooked bills:",
-        "help_text": "Cormorants vs Anhinga - neck length is key.",
+      "DARK_VERY_LONG_NECK": {
+        "question": "Key features for dark long-necked birds:",
+        "help_text": "Anhinga has extremely long snake-like neck. Cormorants have S-curved necks.",
         "species": [
           {
             "code": "DCCO",
             "name": "Double-crested Cormorant",
-            "key_features": ["Slender body", "Long neck", "Hooked bill", "Often spreads wings"],
+            "key_features": ["Long S-curved neck", "Often perched with wings spread", "Slender body"],
             "size": "70-90cm",
-            "bill": "Medium, hooked",
-            "confidence_tips": "Often perched with wings spread to dry"
+            "neck": "Long, S-curved",
+            "confidence_tips": "Wing-spreading behavior is distinctive. Most common cormorant."
           },
           {
             "code": "NECO",
             "name": "Neotropic Cormorant",
-            "key_features": ["Smaller than DCCO", "Slender", "Longer tail", "Southern range"],
+            "key_features": ["Smaller than DCCO", "More slender", "Longer tail", "Southern range"],
             "size": "58-73cm",
-            "bill": "Medium, hooked",
-            "confidence_tips": "Smaller, more slender than DCCO - use location"
+            "neck": "Long, slender",
+            "confidence_tips": "Smaller and more slender than DCCO - use location"
           },
           {
             "code": "ANHI",
             "name": "Anhinga",
-            "key_features": ["VERY long snake-like neck", "Straight pointed bill", "Long tail"],
+            "key_features": ["VERY long snake-like neck", "Long pointed tail", "Distinctive silhouette"],
             "size": "75-95cm",
-            "bill": "Long, straight, pointed",
-            "confidence_tips": "Distinctive snake-like neck is diagnostic"
+            "neck": "EXTREMELY long, snake-like",
+            "confidence_tips": "Snake-like neck is diagnostic - much longer than cormorants"
           },
           {
             "code": "UNCO",
             "name": "Cormorant (species uncertain)",
             "key_features": ["Use when DCCO vs NECO uncertain"],
             "size": "60-90cm",
-            "bill": "Medium, hooked",
-            "confidence_tips": "Use when cormorant species cannot be determined"
+            "neck": "Long",
+            "confidence_tips": "Use when cormorant species cannot be distinguished"
           }
         ]
       },
-      "DARK_HUGE_RED": {
-        "question": "CONFIRMATION - Black Skimmer?",
-        "help_text": "Huge red bill with longer lower mandible is unmistakable.",
+      "DARK_SHORT_NECK": {
+        "question": "Key features for dark short-necked birds:",
+        "help_text": "Look at size, wing shape, and bill if visible. Skimmer has unique profile.",
         "species": [
           {
             "code": "BLSK",
             "name": "Black Skimmer",
-            "key_features": ["Black above, white below", "HUGE red bill", "Lower mandible longer"],
+            "key_features": ["Black above, white below", "Unique long bill profile", "Flies low over water"],
             "size": "40-50cm",
-            "bill": "Very large, red, asymmetric",
-            "confidence_tips": "Huge red bill with longer lower mandible - DIAGNOSTIC!"
-          }
-        ]
-      },
-      "DARK_MEDIUM": {
-        "question": "KEY FEATURES for dark birds with medium bills:",
-        "help_text": "Terns, gulls, and noddies.",
-        "species": [
+            "neck": "Short",
+            "confidence_tips": "Unique profile with bill often in water while flying"
+          },
           {
             "code": "BLTE",
             "name": "Black Tern",
-            "key_features": ["Dark gray-black breeding", "Small", "Inland marshes"],
+            "key_features": ["Small", "Dark gray-black in breeding", "Inland marshes"],
             "size": "23-26cm",
-            "bill": "Small, pointed",
-            "confidence_tips": "Dark overall in breeding plumage"
+            "neck": "Short",
+            "confidence_tips": "Small dark tern, often over freshwater"
           },
           {
             "code": "SOTE",
             "name": "Sooty Tern",
-            "key_features": ["Black above, white below", "White forehead", "Tropical"],
+            "key_features": ["Black above, white below", "White forehead", "Tropical waters"],
             "size": "43-45cm",
-            "bill": "Medium, pointed",
-            "confidence_tips": "Black back, white belly, tropical waters"
+            "neck": "Short",
+            "confidence_tips": "Contrasting black/white pattern, tropical"
           },
           {
             "code": "BRNO",
             "name": "Brown Noddy",
-            "key_features": ["Dark brown overall", "Pale cap", "Wedge tail", "Tropical"],
+            "key_features": ["Overall brown", "Pale cap visible", "Wedge-shaped tail"],
             "size": "38-43cm",
-            "bill": "Medium, pointed",
-            "confidence_tips": "Overall brown with pale forehead"
+            "neck": "Short",
+            "confidence_tips": "Brown overall with pale forehead patch"
           },
           {
             "code": "LAGU",
             "name": "Laughing Gull",
-            "key_features": ["Black head (breeding)", "Dark gray back", "White crescents"],
+            "key_features": ["Black head in breeding", "Dark gray back", "Common coastal gull"],
             "size": "36-43cm",
-            "bill": "Medium, pointed",
-            "confidence_tips": "Black head in breeding, common coastal gull"
-          },
-          {
-            "code": "SONO",
-            "name": "Sooty Noddy",
-            "key_features": ["Very dark overall", "Whitish forehead", "Rare"],
-            "size": "38-43cm",
-            "bill": "Medium, pointed",
-            "confidence_tips": "Darker than Brown Noddy"
+            "neck": "Short",
+            "confidence_tips": "Most common small dark-hooded gull on coast"
           }
         ]
       },
-      "DARK_WINGS": {
+      "DARK_HUGE_BODY": {
+        "question": "CONFIRMATION - Brown Pelican?",
+        "help_text": "Massive dark bird - much larger than cormorants.",
+        "species": [
+          {
+            "code": "BRPE",
+            "name": "Brown Pelican",
+            "key_features": ["Stocky body", "HUGE size", "Often diving", "Coastal"],
+            "size": "120-137cm",
+            "neck": "Medium, thick",
+            "confidence_tips": "Distinctive pelican size and shape - plunge dives"
+          }
+        ]
+      },
+      "DARK_VERY_LONG_WINGS": {
         "question": "CONFIRMATION - Magnificent Frigatebird?",
-        "help_text": "Extremely long wings and forked tail visible even from below.",
+        "help_text": "Extremely long wings and forked tail - unmistakable soaring silhouette.",
         "species": [
           {
             "code": "MAFR",
             "name": "Magnificent Frigatebird",
-            "key_features": ["All black", "VERY long wings", "Forked tail", "Soaring"],
+            "key_features": ["All black", "VERY long angular wings", "Deeply forked tail", "Soars effortlessly"],
             "size": "100-114cm (wingspan 215-229cm)",
-            "bill": "Medium, hooked",
-            "confidence_tips": "Distinctive soaring silhouette with very long wings"
+            "neck": "Medium",
+            "confidence_tips": "Distinctive soaring silhouette with extremely long wings - often high altitude"
           }
         ]
       },
-      "BLUE_VERY_LONG": {
+      "BLUE-GRAY_VERY_LONG_NECK": {
         "question": "CONFIRMATION - Great Blue Heron?",
-        "help_text": "Large blue-gray bird with very long bill and legs.",
+        "help_text": "Largest blue-gray heron with extra-long neck.",
         "species": [
           {
             "code": "GBHE",
             "name": "Great Blue Heron",
-            "key_features": ["Blue-gray overall", "Very long neck", "Long legs", "Slender"],
+            "key_features": ["Largest heron", "Blue-gray overall", "Very long neck and legs", "Solitary"],
             "size": "97-137cm",
-            "bill": "Very long, straight, yellow",
-            "confidence_tips": "Largest heron, distinctive blue-gray color"
+            "neck": "VERY long, thick",
+            "confidence_tips": "Largest heron species - size and blue-gray color diagnostic"
           }
         ]
       },
-      "BLUE_MEDIUM": {
-        "question": "KEY FEATURES for blue-gray birds with medium bills:",
-        "help_text": "Smaller herons - look at belly color and build.",
+      "BLUE-GRAY_LONG_NECK": {
+        "question": "Key features for smaller blue-gray herons:",
+        "help_text": "Look at belly color if visible - TRHE has white belly stripe.",
         "species": [
           {
             "code": "LTBH",
             "name": "Little Blue Heron",
-            "key_features": ["Dark blue-gray overall", "Maroon neck (breeding)", "Straight bluish bill"],
+            "key_features": ["Dark blue-gray overall", "Medium size", "Maroon neck in breeding"],
             "size": "56-74cm",
-            "bill": "Medium-long, straight, bluish",
-            "confidence_tips": "Overall dark blue, medium size"
+            "neck": "Long, slender",
+            "confidence_tips": "Overall dark blue-gray, smaller than GBHE"
           },
           {
             "code": "TRHE",
             "name": "Tricolored Heron",
-            "key_features": ["Blue-gray above", "White belly visible", "Slender"],
+            "key_features": ["Blue-gray above", "White belly visible", "Most slender heron"],
             "size": "56-76cm",
-            "bill": "Long, straight, yellow",
-            "confidence_tips": "Slenderer than LTBH, white belly stripe"
-          },
-          {
-            "code": "SDHE",
-            "name": "Small Dark Heron",
-            "key_features": ["Use when LTBH vs TRHE uncertain"],
-            "size": "56-76cm",
-            "bill": "Medium-long, straight",
-            "confidence_tips": "Use when small dark heron species uncertain"
+            "neck": "Long, very slender",
+            "confidence_tips": "Slenderer than LTBH, white belly stripe when visible"
           },
           {
             "code": "UNHG",
             "name": "Unidentified Heron/Egret",
-            "key_features": ["Use when heron/egret ID not possible"],
+            "key_features": ["Use when heron species uncertain"],
             "size": "Variable",
-            "bill": "Medium-long, straight",
-            "confidence_tips": "Use when species cannot be determined"
+            "neck": "Long",
+            "confidence_tips": "Use when species cannot be determined from aerial view"
           }
         ]
       },
-      "BLUE_SHORT": {
-        "question": "KEY FEATURES for blue-gray birds with short heavy bills:",
-        "help_text": "Night-Herons are stocky with short bills.",
+      "BLUE-GRAY_SHORT_NECK": {
+        "question": "Key features for stocky blue-gray birds:",
+        "help_text": "Night-herons are stocky with short necks. Look at back color if visible.",
         "species": [
           {
             "code": "BCNH",
             "name": "Black-crowned Night Heron",
-            "key_features": ["Stocky", "Black back", "Gray wings", "Short neck"],
+            "key_features": ["Stocky", "Black back", "Gray wings", "Hunched posture"],
             "size": "58-65cm",
-            "bill": "Short, heavy, black",
-            "confidence_tips": "Black back contrasts with gray wings"
+            "neck": "Short, thick",
+            "confidence_tips": "Black back contrasting with gray wings from above"
           },
           {
             "code": "YCNH",
             "name": "Yellow-crowned Night Heron",
-            "key_features": ["Gray overall", "Heavier bill than BCNH", "Longer legs"],
+            "key_features": ["Gray overall", "Less contrasting than BCNH", "Longer legs"],
             "size": "55-70cm",
-            "bill": "Short, very heavy, black",
-            "confidence_tips": "Overall grayer than BCNH, heavier bill"
+            "neck": "Short, thick",
+            "confidence_tips": "Overall grayer than BCNH, less back/wing contrast"
           }
         ]
       },
-      "BROWN_CURVED": {
-        "question": "KEY FEATURES for birds with curved bills:",
-        "help_text": "Ibis species - look at color if visible.",
+      "BROWN_LONG_NECK": {
+        "question": "CONFIRMATION - Reddish Egret?",
+        "help_text": "Reddish-brown egret with distinctive active hunting behavior.",
+        "species": [
+          {
+            "code": "REEG",
+            "name": "Reddish Egret",
+            "key_features": ["Reddish-brown neck", "Gray body", "VERY active hunting", "Coastal"],
+            "size": "68-82cm",
+            "neck": "Long, reddish",
+            "confidence_tips": "Distinctive reddish color and very active hunting style"
+          },
+          {
+            "code": "REEG DM",
+            "name": "Reddish Egret Dark Morph",
+            "key_features": ["Overall dark reddish-brown", "Active hunting", "Same behavior as REEG"],
+            "size": "68-82cm",
+            "neck": "Long, dark reddish",
+            "confidence_tips": "Dark morph of REEG, same distinctive hunting behavior"
+          }
+        ]
+      },
+      "BROWN_MEDIUM_NECK": {
+        "question": "Key features for brown wading birds:",
+        "help_text": "Look for distinctive bill shapes - curved (ibis), huge orange (oystercatcher), or very long pink legs (stilt).",
         "species": [
           {
             "code": "WHIB",
             "name": "White Ibis",
-            "key_features": ["White body", "Red curved bill", "Red legs", "Black wing tips"],
+            "key_features": ["White body but often in brown category", "Red curved bill", "Black wing tips", "Flocks"],
             "size": "56-71cm",
-            "bill": "Long, decurved, red",
-            "confidence_tips": "White with distinctive curved red bill"
+            "neck": "Medium, curved when feeding",
+            "confidence_tips": "Curved bill profile visible, gregarious"
           },
           {
             "code": "WFIB",
             "name": "White-faced Ibis",
-            "key_features": ["Dark overall", "Curved bill", "White face (breeding)", "Glossy"],
+            "key_features": ["Dark overall", "Glossy greenish sheen", "Curved bill profile"],
             "size": "46-56cm",
-            "bill": "Long, decurved, dark",
-            "confidence_tips": "Dark ibis with glossy greenish sheen"
+            "neck": "Medium",
+            "confidence_tips": "Dark ibis with curved bill, glossy appearance"
           },
           {
-            "code": "DAIB",
-            "name": "Dark Ibis (Glossy/White-faced uncertain)",
-            "key_features": ["Use when dark ibis species uncertain"],
-            "size": "46-56cm",
-            "bill": "Long, decurved",
-            "confidence_tips": "Use when cannot distinguish WFIB/GLIB"
+            "code": "AMOY",
+            "name": "American Oystercatcher",
+            "key_features": ["Brown back", "White belly", "HUGE orange bill visible", "Coastal"],
+            "size": "40-44cm",
+            "neck": "Short-medium",
+            "confidence_tips": "Huge bright orange bill is diagnostic if visible"
+          },
+          {
+            "code": "BNST",
+            "name": "Black-necked Stilt",
+            "key_features": ["Black back", "White below", "VERY long pink legs", "Elegant build"],
+            "size": "33-36cm",
+            "neck": "Medium-long, thin",
+            "confidence_tips": "Incredibly long pink legs are diagnostic!"
           },
           {
             "code": "UNIB",
             "name": "Unidentified Ibis",
             "key_features": ["Use when ibis species uncertain"],
             "size": "46-71cm",
-            "bill": "Long, decurved",
-            "confidence_tips": "Use when ibis species cannot be determined"
+            "neck": "Medium",
+            "confidence_tips": "Use when ibis ID not possible"
           }
         ]
       },
-      "BROWN_STRAIGHT": {
-        "question": "CONFIRMATION - Reddish Egret?",
-        "help_text": "Reddish-brown with very active hunting behavior.",
-        "species": [
-          {
-            "code": "REEG",
-            "name": "Reddish Egret",
-            "key_features": ["Reddish-brown neck", "Gray wings", "Active hunting", "Coastal"],
-            "size": "68-82cm",
-            "bill": "Long, straight, pink with black tip",
-            "confidence_tips": "Distinctive reddish color, very active hunting"
-          },
-          {
-            "code": "REEG DM",
-            "name": "Reddish Egret Dark Morph",
-            "key_features": ["Dark reddish-brown", "Pink bill with black tip", "Active"],
-            "size": "68-82cm",
-            "bill": "Long, straight, pink with black tip",
-            "confidence_tips": "Dark morph of REEG, same behavior"
-          }
-        ]
-      },
-      "BROWN_ORANGE": {
-        "question": "CONFIRMATION - American Oystercatcher?",
-        "help_text": "Huge bright orange bill is unmistakable.",
-        "species": [
-          {
-            "code": "AMOY",
-            "name": "American Oystercatcher",
-            "key_features": ["Brown back", "White belly", "HUGE orange bill", "Pink legs"],
-            "size": "40-44cm",
-            "bill": "Very large, straight, bright orange",
-            "confidence_tips": "Huge bright orange bill is DIAGNOSTIC!"
-          }
-        ]
-      },
-      "BROWN_THIN": {
-        "question": "CONFIRMATION - Black-necked Stilt?",
-        "help_text": "Incredibly long pink legs and thin bill.",
-        "species": [
-          {
-            "code": "BNST",
-            "name": "Black-necked Stilt",
-            "key_features": ["Black back", "White below", "VERY long pink legs", "Thin bill"],
-            "size": "33-36cm",
-            "bill": "Medium, very thin, black",
-            "confidence_tips": "Incredibly long pink legs are diagnostic!"
-          }
-        ]
-      },
-      "BROWN_MEDIUM": {
-        "question": "KEY FEATURES for brown/gray birds with medium bills:",
-        "help_text": "Gulls and shorebirds.",
+      "BROWN_SHORT_NECK": {
+        "question": "Key features for brown/gray short-necked birds:",
+        "help_text": "Gulls and shorebirds - look at size and body shape.",
         "species": [
           {
             "code": "HERG",
             "name": "Herring Gull",
-            "key_features": ["Large gull", "Gray back", "Pink legs", "Yellow bill"],
+            "key_features": ["Large gull", "Gray back", "Pink legs", "Heavy build"],
             "size": "56-66cm",
-            "bill": "Medium, heavy, yellow with red spot",
-            "confidence_tips": "Large gull with gray back and pink legs"
+            "neck": "Short",
+            "confidence_tips": "Large gull with gray back, common"
           },
           {
             "code": "RUTU",
             "name": "Ruddy Turnstone",
-            "key_features": ["Rusty/black patchwork", "Short bill", "Orange legs", "Stocky"],
+            "key_features": ["Rusty/black patchwork pattern", "Small", "Orange legs", "Stocky"],
             "size": "22-24cm",
-            "bill": "Short, pointed, black",
-            "confidence_tips": "Distinctive rusty patchwork pattern"
-          },
-          {
-            "code": "ULGU",
-            "name": "Unidentified Large Gull",
-            "key_features": ["Use for large gulls when species uncertain"],
-            "size": ">40cm",
-            "bill": "Medium, heavy",
-            "confidence_tips": "Use when large gull ID not possible"
+            "neck": "Very short",
+            "confidence_tips": "Distinctive rusty patchwork pattern from above"
           },
           {
             "code": "UNGU",
             "name": "Unidentified Gull",
             "key_features": ["Use when gull species uncertain"],
             "size": "Variable",
-            "bill": "Medium",
-            "confidence_tips": "Use when gull species cannot be determined"
-          },
-          {
-            "code": "UNGT",
-            "name": "Unidentified Gull/Tern",
-            "key_features": ["Use when cannot distinguish gull vs tern"],
-            "size": "Variable",
-            "bill": "Medium, pointed",
-            "confidence_tips": "Use when gull/tern distinction unclear"
+            "neck": "Short",
+            "confidence_tips": "Gulls are difficult to ID from aerial views"
           },
           {
             "code": "UNSB",
             "name": "Unidentified Shorebird",
-            "key_features": ["Use for unidentified shorebirds"],
+            "key_features": ["Use for small unidentified shorebirds"],
             "size": "Variable",
-            "bill": "Variable",
-            "confidence_tips": "Use when shorebird species uncertain"
+            "neck": "Short",
+            "confidence_tips": "Use when shorebird species cannot be determined"
           }
         ]
       },
-      "PINK_CONFIRMATION": {
+      "PINK_YES_BRIGHT_PINK": {
         "question": "ROSEATE SPOONBILL - Final Confirmation",
         "help_text": "If you see pink, it's a Roseate Spoonbill. Period.",
         "species": [
           {
             "code": "ROSP",
             "name": "Roseate Spoonbill",
-            "key_features": ["BRIGHT PINK!", "Spatulate (spoon) bill", "Orange tail", "White neck"],
+            "key_features": ["BRIGHT PINK!", "Spatulate bill if visible", "Orange tail", "White neck"],
             "size": "71-86cm",
-            "bill": "Medium, spatulate (spoon-shaped), gray",
-            "confidence_tips": "BRIGHT PINK! Cannot be confused with anything else!"
+            "neck": "Medium",
+            "confidence_tips": "BRIGHT PINK! Cannot be confused with anything else in this region!"
           }
         ]
       }
     }
   },
   "notes": {
-    "version": "2.0 - Bill Shape Decision Tree",
-    "changes": "Replaced size-based Step 1 with COLOR (more reliable for aerial view). Added BILL SHAPE as Step 2 (highly diagnostic for aerial imagery).",
-    "source": "Based on Cornell Lab of Ornithology, Audubon Society, and Gulf Coast avian monitoring protocols",
+    "version": "3.0 - NECK LENGTH Decision Tree (Aerial-Optimized)",
+    "major_change": "Replaced BILL SHAPE with NECK LENGTH for Step 2. Bill details are too small to see reliably from aerial photographs, but neck length is highly visible and diagnostic.",
+    "rationale": [
+      "Neck length is visible from high altitude aerial photography",
+      "Bill shape requires close-up views that aerial photos don't provide",
+      "This matches actual field identification practices for aerial surveys",
+      "Neck proportions are used by ornithologists for distant bird ID"
+    ],
+    "source": "Based on Cornell Lab of Ornithology, Audubon Society, Gulf Coast avian monitoring protocols, and aerial survey methodology",
     "accuracy_tips": [
       "COLOR is most reliable from aerial view - always start here",
-      "BILL SHAPE is diagnostic even at distance - curved vs straight is obvious",
+      "NECK LENGTH is the second-most visible feature from above",
+      "Long-necked birds (herons, egrets) are obvious even at distance",
+      "Short-necked birds (terns, gulls) have compact body profiles",
       "Use colony context - species often segregate by habitat",
-      "Use relative comparison - if multiple birds visible, compare sizes",
-      "Use historical data - colonies often have same dominant species year to year",
-      "Use location - some species are restricted to specific regions",
-      "When uncertain, use combination codes (WHEG, CARO, UNIB, etc.)"
+      "Use relative comparison - if multiple birds visible, compare sizes and neck lengths",
+      "When uncertain, use combination codes (WHEG, UNCO, UNIB, etc.)"
     ],
     "common_mistakes": [
-      "Confusing size from different camera heights - use COLOR first instead",
-      "GREG vs SNEG - GREG is noticeably larger, but also look at bill color (yellow vs black)",
-      "ROYT vs SATE - bill color (orange vs black with yellow tip) is diagnostic",
-      "DCCO vs NECO - size and range, often cannot distinguish from aerial view (use UNCO)",
-      "LTBH vs TRHE - TRHE has white belly stripe visible when perched",
-      "Tern species - often impossible without bill color/size details (use UNTE if uncertain)"
+      "Trying to identify bill details from aerial photos - use neck instead!",
+      "GREG vs SNEG - look at overall size and neck thickness",
+      "Cormorants vs Anhinga - Anhinga has distinctively longer snake-like neck",
+      "Night-herons vs other herons - night-herons have stocky bodies with short thick necks",
+      "Terns are very difficult from aerial view - use UNTE when uncertain"
     ]
   }
 }
