@@ -2,7 +2,7 @@
     "classes": [
         "bird"
     ],
-    "assignments": {
+    "users": {
         "Satyam - Approved": {
             "images": [
                 "24June2018 Camera1-9317_x2048_y0.jpg",
@@ -1026,14 +1026,6 @@
                 "21June2015 Cam2Card2 1522_x3072_y0.jpg",
                 "21June2015 Cam2Card2 1522_x4096_y0.jpg"
             ]
-        },
-        "Corrections": {
-            "images": [
-                "correction_1772221484966.jpg",
-                "correction_1772415808572.jpg",
-                "correction_1772491101334.jpg"
-            ],
-            "completed": []
         }
     }
 }
