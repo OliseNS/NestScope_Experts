@@ -1,14 +1,14 @@
-# CLAUDE.md
+# gemini.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Gemini CLI when working with code in this repository.
 
 ## 🎓 Educational Project Notice
 
 **IMPORTANT: This is a learning-focused project.** The user is using NestScope as a hands-on opportunity to understand software engineering, AI/ML, and full-stack development.
 
-### Claude's Educational Responsibilities
+### Gemini's Educational Responsibilities
 
-When working on this project, Claude MUST:
+When working on this project, Gemini MUST:
 
 1. **Explain, Don't Just Execute**
    - Before making changes, explain WHAT you're doing and WHY
@@ -50,28 +50,27 @@ I've updated the database schema and added the new endpoint. Here's the code:
 
 **GOOD (Do this):**
 ```
-I'm going to add a new endpoint for bird species filtering. Here's what we need to do:
+I'm going to add a new admin endpoint for bulk species updates. Here's what we need to do:
 
-1. **Update database schema**: Add a species_filter column to store user preferences
-2. **Create new API endpoint**: POST /api/filter that accepts species names
-3. **Update frontend**: Add a dropdown to select species
+1. **Create new API endpoint**: POST /db/species/bulk_update that accepts species data
+2. **Add authentication check**: Ensure only admins can access this endpoint
+3. **Update database with change tracking**: Log all changes for audit trail
 
 Let me explain each part:
 
-### 1. Database Schema Change
-We're adding a column because [explanation]. This is similar to [analogy].
-
-Here's the SQL:
-[code with inline comments]
-
-### 2. API Endpoint
+### 1. API Endpoint
 This endpoint will [explanation]. The flow is:
-User → Frontend → API → Database → Response
+Admin → API → Validation → Database → Change Log → Response
 
-[Show code for just this part]
+[Show code for just this part with inline comments]
 
-### 3. Frontend Update
-[Explanation and code]
+### 2. Authentication
+We'll use the existing auth middleware to verify admin access:
+[code example]
+
+### 3. Change Tracking
+Every update will be logged using db_change_tracker.py:
+[Show tracking code]
 
 Does this approach make sense? Would you like me to explain any part in more detail?
 ```
@@ -116,48 +115,47 @@ Adjust your explanation depth based on the topic:
 
 ## Project Overview
 
-**NestScope** is an AI-powered Gulf Coast avian monitoring platform that combines:
-- Natural language database queries (NestChat)
-- Computer vision bird detection and counting (NestVision)
-- Expert species training and annotation platform (Nestperts)
+**NestScope** is an AI-powered Gulf Coast avian monitoring platform focused on admin and expert tools:
+- **Nestperts** - Expert annotation platform for species training and identification
+- **NestDB** - Database administration with full read/write access
+- **Flood Intelligence** - NOAA flood data integration and risk analysis
+- **Coastal Tools** - Coastal data processing and analysis for researchers
 
 Data covers 2010-2021 bird colony observations across Texas, Louisiana, Mississippi, Alabama, and Florida.
+
+**Note**: Public-facing tools (NestChat and NestVision) have been removed. See `DELETION_SUMMARY.md` for details.
 
 ## Quick Start Commands
 
 ### Running the Application
 
-Start all services at once:
-```bash
-./run_app.sh
-```
-
-This launches three services:
-- **FastAPI backend**: http://localhost:8000 (health check at `/health`)
-- **Streamlit frontend**: http://localhost:8501
-- **Nestperts app**: http://localhost:5000
-
-Logs are written to `logs/` directory:
-- `logs/server.log` - FastAPI backend logs
-- `logs/streamlit.log` - Streamlit frontend logs
-- `logs/nestperts.log` - Flask Nestperts logs
-
-### Running Services Individually
-
-**Backend API:**
+**Backend API (Admin Endpoints):**
 ```bash
 python -m uvicorn server.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-**Frontend:**
+**Nestperts (Expert Annotation Platform):**
 ```bash
-streamlit run frontend/app.py --server.port 8501
+cd labeller
+python app.py
+# Or use the startup script:
+./run_nestperts.sh
 ```
 
-**Nestperts:**
-```bash
-python labeller/app.py --data labeller/nestvision
-```
+### Services
+
+- **FastAPI backend**: http://localhost:8000 (health check at `/health`)
+  - Admin endpoints for NestDB, flood intelligence, and coastal tools
+  - Full database read/write access for authenticated users
+
+- **Nestperts app**: http://localhost:5000
+  - Expert annotation and species training
+  - OAuth authentication required
+  - Swift Detector for bounding box refinement and auto-detection
+
+Logs are written to `logs/` directory:
+- `logs/server.log` - FastAPI backend logs
+- `logs/nestperts.log` - Flask Nestperts logs
 
 ### Database Setup
 
@@ -214,13 +212,9 @@ API_BASE_URL=http://localhost:8000
 
 ## Architecture
 
-### 0. Enhanced Metadata System (CRITICAL FOR ACCURACY)
+### 1. Enhanced Metadata System
 
-**Problem Solved:** The original system confused "observations" (individual birds counted) with "records" (photo database rows), causing massive inaccuracies. For example, asking "How many observations in 2010?" returned 9,557 (photo records) instead of 332,746 (actual bird count).
-
-**Solution:** Streamlined architecture with enhanced metadata:
-
-**Files:**
+**Database Schema:**
 - `data/database_metadata_enhanced.json` - Enhanced schema with:
   - Table relationships (foreign keys)
   - Column semantic types (count, coordinate, categorical, etc.)
@@ -228,18 +222,9 @@ API_BASE_URL=http://localhost:8000
   - Query hints for common question patterns
   - Terminology guide clarifying "observations" vs "records"
 
-- `server/prompt.txt` - Short, focused system prompt (2,351 characters):
-  - Leads with critical distinction between bird counts and photo records
-  - Provides concrete query examples
-  - Clear rules for SQL generation
-  - 78% smaller than old approach (was 10,694 characters)
-
-**Architecture:**
-The backend loads the short prompt and injects enhanced metadata as a separate context message only when needed. This is much more token-efficient than embedding the full schema in the system prompt.
-
 **Key Distinction:**
-- **tblColonyTotals2010-2021_MayJuneCombined**: Pre-aggregated BIRD and NEST COUNTS (use this for "how many birds/observations")
-- **tblSpeciesData2010/2011-2013/2015_2018_2021**: Individual PHOTO RECORDS (use this only for photo methodology questions)
+- **tblColonyTotals2010-2021_MayJuneCombined**: Pre-aggregated BIRD and NEST COUNTS
+- **tblSpeciesData2010/2011-2013/2015_2018_2021**: Individual PHOTO RECORDS
 
 **Auto-Generated Metadata:**
 The migration script automatically generates enhanced metadata:
@@ -250,79 +235,33 @@ python migrate_access_to_sqlite.py --input <source.accdb> --output bird_data_com
 
 This creates `database_metadata_enhanced.json` with all relationships and semantic information.
 
-### 1. Text-to-SQL Pipeline (NestChat)
+### 2. NestDB (Admin SQL Generation)
 
-**Flow:** User question → LLM generates SQL → Execute query → LLM generates natural language answer
+**Purpose:** Database administration with full read/write access for authenticated users.
 
-**Key Pattern: Agentic Visualization Control**
+**Key Endpoint:** `POST /nestdb/generate_query`
+- Generates SQL queries for admin interface
+- **NO read-only restrictions** (unlike removed public endpoints)
+- Returns SQL query for user review before execution
+- Supports INSERT, UPDATE, DELETE, CREATE, ALTER, DROP
+- Multi-statement support (semicolon-separated)
 
-The backend LLM controls which visualizations to display by embedding directives in its responses. The frontend parses these directives and respects them instead of auto-detecting visualization types.
+**Implementation:**
+- Uses focused admin system prompt (no conversational fluff)
+- Injects full database metadata context
+- Returns `{sql_query, is_write_operation, model_used}`
+- Frontend displays query for review before execution
 
-**Visualization Directives:**
-- `[SHOW_CHART: line]` - Display line chart for time-series data
-- `[SHOW_CHART: bar]` - Display bar chart for comparisons/rankings
-- `[SHOW_MAP: true]` - Display geographic map with colony locations
-- `[NO_VIZ]` - No visualization needed
-
-The `parse_visualization_directives()` function in `server/main.py` extracts these directives and removes them from the displayed answer.
-
-**Critical: Coordinate Inclusion Rules**
-
-The system prompt (`server/prompt.txt`) enforces that SQL queries MUST include `Latitude` and `Longitude` columns whenever:
-- Query returns colony names or locations
-- Query uses GROUP BY with ColonyName
-- Query performs aggregations on colony data
-- User asks about geographic locations
-
-This enables map visualizations. The prompt includes extensive examples of correct vs incorrect queries.
-
-**Implementation Details:**
-- `SQLChatbot` class in `server/main.py`
-- Two answer generation modes: streaming (`/ask/stream`) and non-streaming (`/ask`)
-- System prompt loaded from `server/prompt.txt`
-- Uses OpenRouter API (default model: configured in `server/config.yaml`)
-- **Centralized configuration**: Model is set in `server/config.yaml` (version-controlled) and shared by backend and frontend
-- Frontend fetches model config from backend `/config` endpoint to stay synchronized
-
-**Security Features:**
-- ✅ **Read-Only Mode**: NestChat database connection is read-only (SQLite URI mode=ro)
-- ✅ **Query Validation**: Only SELECT and WITH (CTE) statements allowed
-- ✅ **Blocked Operations**: INSERT, UPDATE, DELETE, DROP, CREATE, ALTER, TRUNCATE are rejected
-- ✅ **Write Access**: NestDB admin interface uses separate read-write connection
-- ✅ **Comment Stripping**: SQL comments removed before validation to prevent bypass attempts
-
-### 2. Computer Vision Pipeline (NestVision)
-
-**Bird Detection:** AI-powered Swift model with SAHI (Slicing Aided Hyper Inference)
-
-**Detection System:**
-
-NestVision uses the **Swift YOLO26 model** for all bird detection:
-- **Fast & Accurate**: Optimized for speed without sacrificing accuracy
-- **Lightweight**: 9.7MB model, perfect for real-time processing
-- **SAHI Integration**: Automatically slices large images (>1024px) with 20% overlap for complete coverage
-- **Species Classification**: Swift ResNet classifier identifies 7 species groups (Pelican, Tern, Gull, Shorebird, Cormorant, Heron, Wader)
-
-**Processing Logic:**
-- Large images (>1024px): SAHI slicing with 20% overlap
-- Small images (<1024px): Standard inference
-- All detections: Colored bounding boxes by species group
-- Classification: Always shows best prediction for each bird
-
-**API Endpoint:** `POST /cv/inference`
-- Parameters:
-  - `file` (image)
-  - `conf_threshold` (default: 0.25)
-- Returns: bird count, detections (with species groups), base64 annotated image, inference time
-
-**Annotation Style:**
-- Bounding boxes use Claude orange color (#D97757 / BGR: (87, 119, 217))
-- No confidence labels displayed (clean annotation)
-- Boxes drawn with 3px thickness
+**Security:**
+- Requires authentication/authorization
+- All queries reviewed by admin before execution
+- Write operations clearly marked
+- Change tracking via `db_change_tracker.py`
+- Version control via `db_version.py`
 
 ### 3. Nestperts (Expert Species Training Platform)
 
-**Purpose:** Expert platform for bird species identification and training data annotation using MobileSAM segmentation
+**Purpose:** Expert platform for bird species identification and training data annotation using Swift AI detection.
 
 **Flask-based UI** at port 5000 with expert workflow features:
 - Multi-expert annotation workflow
@@ -330,61 +269,57 @@ NestVision uses the **Swift YOLO26 model** for all bird detection:
 - Project state tracked in `project_state.json`
 - YOLO26 format labels (normalized coordinates) with species metadata
 
-**MobileSAM Integration:**
+**Swift AI Integration:**
 
-Nestperts uses MobileSAM (from Ultralytics) for interactive segmentation:
-- Point-based segmentation: user clicks on bird → generates bounding box
-- Two detection modes:
-  - **Fast mode**: 720x720 resolution, no retina masks (optimized for speed)
-  - **SAHI mode**: 1024x1024 resolution, retina masks enabled (better accuracy for small objects)
+Nestperts uses the Swift Detector (`swift.onnx`) for interactive and bulk detection:
+- **Click-to-Detect (S)**: User clicks on bird → generates bounding box around nearest bird.
+- **Auto-Detect All (A)**: Automatically finds and boxes all birds in the image.
+- **Identify All**: Batch classifies all detected birds using the Swift Classifier.
 
 **API Endpoints:**
-- `POST /api/sam_segment` - Point-based segmentation with click coordinates
-- `GET /api/sam_status` - Model status and device info (GPU/CPU)
+- `POST /api/ai_detect_click` - Click-based detection
+- `POST /api/detect_all_birds` - Full image bird detection
+- `POST /api/classify_all_birds` - Batch species identification
 - `POST /api/correction/upload` - Upload image with detections for correction
 
 **Expert Training Workflow:**
-1. Expert runs inference on image in NestVision
-2. Clicks "Train with Experts" button to send to Nestperts
-3. Image uploaded to Nestperts via `/api/correction/upload`
-4. Image saved to `labeller/nestvision/images/`
-5. Initial detections saved as YOLO labels in `labeller/nestvision/labels/`
-6. Expert refines bounding boxes using MobileSAM point clicks
-7. Expert assigns species to each detected bird
-8. Species-labeled data saved for training classification models
+1. Expert opens image in Nestperts.
+2. Presses **A** to auto-detect all birds (labeled as "bird").
+3. Uses **S** (AI Tool) to click and add any birds the detector missed.
+4. Expert identifies species for each bird manually or using **Identify All**.
+5. Species-labeled data saved for training classification models.
 
 **Important Implementation Details:**
-- `IMAGE_CACHE` reduces redundant image loading during segmentation
-- `INFERENCE_LOCK` prevents concurrent model inference (prevents GPU stalls)
-- Intelligent mask validation filters out masks that are too large (>30% of image) or too small (<50 pixels)
-- Automatically adds 5% padding to bounding boxes for better coverage
+- `IMAGE_CACHE` reduces redundant image loading during detection.
+- `INFERENCE_LOCK` prevents concurrent model inference (prevents GPU stalls).
+- Intelligent duplicate prevention: Auto-detect skips birds that are already annotated.
+- Detection uses `swift.onnx` (YOLOv8), Classification uses `classifier_swift.onnx`.
 
 ## Key Files
 
 ### Backend (FastAPI)
-- `server/main.py` - FastAPI app with all endpoints
-- `server/prompt.txt` - System prompt for SQL generation (includes coordinate rules)
-- `server/cv_tools/inference.py` - BirdDetector class with ONNX inference
-
-### Frontend (Streamlit)
-- `frontend/app.py` - Main landing page
-- `frontend/pages/01_nest_chat.py` - NestChat (text-to-SQL interface)
-- `frontend/pages/02_nest_vision.py` - NestVision (CV inference interface)
-- `frontend/services/api_client.py` - Backend API communication
-- `frontend/styles/` - UI theming and styles
+- `server/main.py` - FastAPI app with admin endpoints
+- `server/db_version.py` - Database version control system
+- `server/db_change_tracker.py` - Track database changes
+- `server/flood_tools/` - Flood intelligence and NOAA integration
+- `server/coastal_tools/` - Coastal data processing
+- `server/services/` - Backend services (risk intelligence, db explorer, flood cache)
+- `server/config.yaml` - Server configuration (version-controlled)
 
 ### Nestperts (Flask)
-- `labeller/app.py` - Flask app with MobileSAM integration and species training
+- `labeller/app.py` - Flask app with Swift AI integration and species training
+- `labeller/auth.py` - OAuth authentication system
 - `labeller/templates/` - HTML templates for expert UI
-- `labeller/nestvision/` - Dataset directory (images/, labels/, classes.txt, species data)
+- `labeller/projects/` - Expert annotation projects
+- `labeller/data/` - User and project data storage
 
 ### Models
-- `models/seconditer.onnx` - YOLO26 bird detection model (1024x1024 input)
-- `models/mobile_sam.pt` - MobileSAM segmentation model
+- `models/swift.onnx` - Bird detection model (YOLOv8)
+- `models/classifier_swift.onnx` - Bird species classification model (ONNX)
 
 ### Data
 - `data/bird_data_complete.db` - SQLite database with observation data
-- `CSV_Files/` - Source CSV data files
+- `data/database_metadata_enhanced.json` - Enhanced schema metadata
 
 ## Model Training
 
@@ -402,15 +337,7 @@ open http://localhost:8000/docs
 
 # Tail logs in real-time
 tail -f logs/server.log
-tail -f logs/streamlit.log
 tail -f logs/nestperts.log
-```
-
-### Testing CV Inference
-
-Example images available at `server/cv_tools/images/`. Get list via API:
-```bash
-curl http://localhost:8000/cv/examples
 ```
 
 ### Database Schema
@@ -425,38 +352,51 @@ Key tables:
 - `colony_totals` - Aggregated data by colony (includes Latitude/Longitude)
 - `species` - Species reference data
 
-### Frontend State Management
+### Nestperts Authentication
 
-Streamlit uses session state (`st.session_state`) for managing conversation history and UI state. State is page-specific and doesn't persist across page navigation.
+OAuth setup for expert access:
+```bash
+cd labeller
+python setup_auth.py  # Configure OAuth credentials
+```
 
 ## Common Patterns
 
-### Adding New Endpoints to Backend
+### Adding New Admin Endpoints
 
 1. Define Pydantic request/response models
 2. Add endpoint function with route decorator
 3. Update root endpoint documentation at `/`
 4. Test with FastAPI's interactive docs at `/docs`
+5. Add authentication/authorization if needed
 
-### Modifying System Prompt
+### Managing Database Changes
 
-Edit `server/prompt.txt` - changes take effect on next query (no restart needed with `--reload`).
+Use the database version control system:
+```python
+from server.db_version import DatabaseVersionControl
 
-### Changing Visualization Logic
+db_version = DatabaseVersionControl("data/bird_data_complete.db")
+db_version.commit_version("Description of changes")
+```
 
-Modify visualization directives in the answer generation system prompt in `server/main.py` (search for "VISUALIZATION DIRECTIVES").
+### Adding New Expert Projects
 
-### Updating Bird Detection Model
-
-Replace `models/seconditer.onnx` and update `MODEL_PATH` in `server/cv_tools/inference.py` if needed. Ensure input size matches `imgsz` parameter.
+Create new project directories in `labeller/projects/`:
+```bash
+mkdir -p labeller/projects/new_project/{images,labels}
+echo "species1\nspecies2" > labeller/projects/new_project/classes.txt
+```
 
 ## Technology Stack
 
-- **Backend**: FastAPI, SQLite, OpenRouter API (Claude), ONNX Runtime
-- **Frontend**: Streamlit, Plotly (charts), Folium (maps)
-- **Computer Vision**: Ultralytics YOLO (ONNX), SAHI (sliced inference)
-- **Segmentation**: MobileSAM (Ultralytics)
-- **Labelling**: Flask, vanilla JavaScript
+- **Backend**: FastAPI, SQLite, OpenRouter API (Gemini)
+- **Admin Tools**: Flask (Nestperts), vanilla JavaScript
+- **Segmentation**: Swift AI (Ultralytics) for annotation refinement
+- **Database**: SQLite with version control and change tracking
+- **Authentication**: OAuth 2.0 for expert access
+- **Flood Data**: NOAA API integration
+- **Deployment**: Uvicorn (backend), Flask dev server (Nestperts)
 
 ## Educational Best Practices for This Project
 
@@ -526,18 +466,17 @@ Example:
 ```
 "Let's debug this step-by-step:
 1. First, check if the server is running: curl http://localhost:8000/health
-2. If that works, the backend is fine. So the issue is in frontend.
-3. Check the browser console for errors: Right-click → Inspect → Console
-4. Look for the API request - did it send? What was the response?
+2. If that works, check the endpoint directly: curl http://localhost:8000/db/tables
+3. Check the logs: tail -f logs/server.log
+4. Look for error messages - what's the exact error?
 
-This is the process I follow for any frontend-backend issue."
+This is the process I follow for any backend issue."
 ```
 
 ## Important Notes
 
 - The OpenRouter API key is required for NestChat (text-to-SQL) functionality
-- NestVision (CV inference) works offline once models are downloaded
+- Nestperts works offline once models are downloaded
 - Nestperts can run independently with `--data` pointing to any YOLO dataset
 - All coordinates in labels are normalized (0-1 range) following YOLO format
-- Fast mode is recommended for large images unless high precision is critical
 - **Educational focus**: Always explain changes in terms a junior engineer would understand
